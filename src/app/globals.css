@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-canvas: #f8f9fa;
+  --surface-card: #ffffff;
+  --surface-muted: #f1f3f4;
+  --ink-primary: #202124;
+  --ink-secondary: #5f6368;
+  --ink-muted: #80868b;
+  --gmaps-blue: #1a73e8;
+  --gmaps-blue-hover: #1557b0;
+  --gmaps-blue-soft: #e8f0fe;
+  --gmaps-blue-border: #d2e3fc;
+  --hairline: #dadce0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-onest), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback */
+.btn-tactile {
+  transition: transform 110ms ease-out, background-color 150ms ease,
+    border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Crisp Google Maps white floating surface */
+.gmaps-surface {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(218, 220, 224, 0.85);
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.22),
+    0 2px 6px 2px rgba(60, 64, 67, 0.11);
+}
+
+/* Leaflet Google Maps styled controls */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+  background: #e8eaed;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(218, 220, 224, 0.9) !important;
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.26),
+    0 1px 3px 1px rgba(60, 64, 67, 0.12) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  margin-bottom: 20px !important;
+  margin-right: 14px !important;
+}
+
+@media (max-width: 767px) {
+  .leaflet-control-zoom {
+    margin-bottom: 88px !important;
+    margin-right: 12px !important;
+  }
+}
+
+.leaflet-control-zoom a {
+  background: #ffffff !important;
+  color: #3c4043 !important;
+  border-color: #e8eaed !important;
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+  font-weight: 500 !important;
+  font-size: 18px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #f1f3f4 !important;
+  color: #1a73e8 !important;
+}
+
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+.leaflet-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid #dadce0 !important;
+  box-shadow:
+    0 1px 3px rgba(60, 64, 67, 0.25),
+    0 4px 12px rgba(60, 64, 67, 0.12) !important;
+  padding: 8px 11px !important;
+  background: #ffffff !important;
+  color: #202124 !important;
+  font-family: inherit !important;
+}
+
+.custom-pin {
+  background: transparent;
+  border: none;
+}
+
+@keyframes subtlePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.38);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(217, 48, 37, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 48, 37, 0);
+  }
+}
+
+.pin-pulse {
+  animation: subtlePulse 2.4s infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse {
+    animation: none;
+  }
+  .btn-tactile:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gmaps-surface {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
