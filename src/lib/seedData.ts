@@ -1049,7 +1049,7 @@ export function buildSeedReports(): Report[] {
       legalReference: meta.legal,
       slaDays: meta.sla,
       formalAppeal: `В ${meta.authority}
-От пользователя платформы гражданского мониторинга «Qauypsiz Dala»
+От пользователя платформы гражданского мониторинга «Qauipsiz dala»
 Дата: ${dateStr}
 
 ОБРАЩЕНИЕ

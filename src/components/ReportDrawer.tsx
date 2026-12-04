@@ -75,7 +75,7 @@ export default function ReportDrawer({
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({
-          title: `Qauypsiz Dala — ${report.title}`,
+          title: `Qauipsiz dala — ${report.title}`,
           text: `${report.title} (${report.address})`,
           url: shareUrl,
         });

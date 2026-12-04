@@ -281,7 +281,7 @@ export default function HomePage() {
             className="pointer-events-auto btn-tactile gmaps-surface rounded-full px-4 py-2 flex items-center min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8]/35"
           >
             <span className="text-[15px] font-bold tracking-tight text-[#202124] whitespace-nowrap">
-              Qauypsiz <span className="text-[#1a73e8]">Dala</span>
+              Qauipsiz <span className="text-[#1a73e8]">dala</span>
             </span>
           </button>
 
